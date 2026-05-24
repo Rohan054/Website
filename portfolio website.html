@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rohan Mukherji — Data Scientist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f4f1ea;
+    --paper-warm: #ebe7dd;
+    --ink: #1a1917;
+    --ink-muted: #6e6a62;
+    --rule: #d5cfc1;
+    --accent: #8a3a24;
+    --serif: "Newsreader", "Source Serif Pro", Georgia, serif;
+    --mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "kern", "liga", "onum";
+  }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 88px 32px 120px;
+  }
+
+  /* ─── Top meta bar ─── */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    padding-bottom: 80px;
+  }
+  .topbar .status::before {
+    content: "";
+    display: inline-block;
+    width: 7px; height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-right: 8px;
+    transform: translateY(-1px);
+    vertical-align: middle;
+  }
+
+  /* ─── Header / Hero ─── */
+  header.hero h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(38px, 6vw, 56px);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    margin-bottom: 28px;
+  }
+  header.hero h1 .em {
+    font-style: italic;
+    font-weight: 400;
+  }
+  header.hero .position {
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--ink);
+    max-width: 56ch;
+    margin-bottom: 24px;
+  }
+  header.hero .position em {
+    font-style: italic;
+    color: var(--ink-muted);
+  }
+
+  /* ─── Section labels ─── */
+  .section {
+    margin-top: 96px;
+  }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .section-label .count {
+    color: var(--ink-muted);
+    opacity: 0.6;
+  }
+
+  /* ─── Projects ─── */
+  .projects {
+    display: flex;
+    flex-direction: column;
+  }
+  .project {
+    display: grid;
+    grid-template-columns: 60px 1fr auto;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: baseline;
+    text-decoration: none;
+    color: inherit;
+    transition: padding 0.25s ease;
+  }
+  .project:hover {
+    padding-left: 8px;
+  }
+  .project:hover .project-title {
+    color: var(--accent);
+  }
+  .project:last-child { border-bottom: none; }
+
+  .project-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+    letter-spacing: 0.05em;
+  }
+  .project-body { min-width: 0; }
+  .project-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+    transition: color 0.2s ease;
+  }
+  .project-desc {
+    font-size: 15.5px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+    margin-bottom: 12px;
+    max-width: 52ch;
+  }
+  .project-tags {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+  }
+  .project-tags span:not(:last-child)::after {
+    content: " · ";
+    opacity: 0.5;
+    margin: 0 2px;
+  }
+  .project-year {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  /* ─── Skills ─── */
+  .skills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 48px;
+  }
+  .skill-group h3 {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 14px;
+  }
+  .skill-group ul {
+    list-style: none;
+  }
+  .skill-group li {
+    font-family: var(--serif);
+    font-size: 16px;
+    padding: 4px 0;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  /* ─── Contact ─── */
+  .contact-list {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 14px 32px;
+    font-size: 16px;
+  }
+  .contact-list dt {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    align-self: center;
+  }
+  .contact-list dd a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1px;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .contact-list dd a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ─── Footer ─── */
+  footer {
+    margin-top: 96px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 600px) {
+    .wrap { padding: 56px 24px 80px; }
+    .topbar { padding-bottom: 56px; flex-direction: column; gap: 8px; }
+    .section { margin-top: 72px; }
+    .project {
+      grid-template-columns: 40px 1fr;
+      gap: 16px;
+    }
+    .project-year {
+      grid-column: 2;
+      margin-top: 8px;
+    }
+    .skills { grid-template-columns: 1fr; gap: 32px; }
+    .contact-list { grid-template-columns: 100px 1fr; gap: 10px 16px; }
+  }
+
+  /* ─── Subtle entrance ─── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(8px);
+    animation: fadeUp 0.7s ease forwards;
+  }
+  .fade-in:nth-child(1) { animation-delay: 0.05s; }
+  .fade-in:nth-child(2) { animation-delay: 0.15s; }
+  .fade-in:nth-child(3) { animation-delay: 0.25s; }
+  .fade-in:nth-child(4) { animation-delay: 0.35s; }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  ::selection { background: var(--accent); color: var(--paper); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ───── Top meta bar ───── -->
+  <div class="topbar">
+    <span>Portfolio / 2026</span>
+  </div>
+
+  <!-- ───── Hero ───── -->
+  <header class="hero">
+    <h1>Rohan Mukherji —<br><span class="em">data scientist.</span></h1>
+    <p class="position">
+      I help teams answer hard questions with data — from forecasting demand
+      to extracting signal from unstructured text. Based in Kolkata, India.
+    </p>
+  </header>
+
+  <!-- ───── Selected Projects ───── -->
+  <section class="section">
+    <div class="section-label">
+      <span>Projects</span>
+      <span class="count">04 / 04</span>
+    </div>
+
+    <div class="projects">
+
+      <a class="project" href="#">
+        <div class="project-num">01</div>
+        <div class="project-body">
+          <div class="project-title">Real‑time Churn Prediction at Scale</div>
+          <p class="project-desc">
+            Gradient‑boosted ensemble serving 4&nbsp;M predictions/day with a
+            12‑point lift in retention recall. Feature store on Snowflake,
+            model served via FastAPI behind a streaming Kafka layer.
+          </p>
+          <div class="project-tags">
+            <span>XGBoost</span><span>Snowflake</span><span>Kafka</span><span>FastAPI</span>
+          </div>
+        </div>
+        <div class="project-year">2025</div>
+      </a>
+
+      <a class="project" href="#">
+        <div class="project-num">02</div>
+        <div class="project-body">
+          <div class="project-title">Anomaly Detection for Industrial Sensors</div>
+          <p class="project-desc">
+            Variational autoencoder catching equipment failures 6&nbsp;hours
+            earlier than the rules‑based baseline across 1,200&nbsp;turbines.
+            Edge inference on Jetson; full retraining pipeline in Airflow.
+          </p>
+          <div class="project-tags">
+            <span>PyTorch</span><span>VAE</span><span>Airflow</span><span>Edge ML</span>
+          </div>
+        </div>
+        <div class="project-year">2024</div>
+      </a>
+
+      <a class="project" href="#">
+        <div class="project-num">03</div>
+        <div class="project-body">
+          <div class="project-title">Document Triage with Fine‑tuned LLMs</div>
+          <p class="project-desc">
+            Domain‑adapted 7B model classifying 30&nbsp;k legal documents/day
+            with 94% agreement against senior reviewers. Built an evaluation
+            harness with synthetic adversarial cases.
+          </p>
+          <div class="project-tags">
+            <span>LLM fine‑tuning</span><span>LoRA</span><span>vLLM</span><span>RAG</span>
+          </div>
+        </div>
+        <div class="project-year">2024</div>
+      </a>
+
+      <a class="project" href="#">
+        <div class="project-num">04</div>
+        <div class="project-body">
+          <div class="project-title">Causal Uplift Modeling for Marketing</div>
+          <p class="project-desc">
+            Two‑model meta‑learner identifying responsive customer segments,
+            improving campaign ROI by 27% across three quarters. Open‑sourced
+            internal evaluation library.
+          </p>
+          <div class="project-tags">
+            <span>CausalML</span><span>EconML</span><span>A/B testing</span>
+          </div>
+        </div>
+        <div class="project-year">2023</div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ───── Skills ───── -->
+  <section class="section">
+    <div class="section-label">
+      <span>Skills &amp; Stack</span>
+      <span class="count">04 / 04</span>
+    </div>
+
+    <div class="skills">
+      <div class="skill-group">
+        <h3>Languages</h3>
+        <ul>
+          <li>Python — primary</li>
+          <li>SQL (Snowflake, Postgres, BigQuery)</li>
+          <li>R, Scala — read &amp; maintain</li>
+          <li>Bash, Go — tooling</li>
+        </ul>
+      </div>
+
+      <div class="skill-group">
+        <h3>Modeling</h3>
+        <ul>
+          <li>Gradient boosting (XGBoost, LightGBM)</li>
+          <li>Deep learning (PyTorch, JAX)</li>
+          <li>LLM fine‑tuning &amp; evaluation</li>
+          <li>Causal inference &amp; uplift</li>
+          <li>Time‑series &amp; forecasting</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ───── Contact ───── -->
+  <section class="section">
+    <div class="section-label">
+      <span>Contact</span>
+      <span class="count">Open</span>
+    </div>
+
+    <dl class="contact-list">
+      <dt>Email</dt>
+      <dd><a href="mailto:rohan.mukherji@gmail.com">rohan.mukherji@gmail.com</a></dd>
+
+      <dt>GitHub</dt>
+      <dd><a href="https://github.com/Rohan054">github.com/Rohan054</a></dd>
+
+      <dt>LinkedIn</dt>
+      <dd><a href="https://linkedin.com/in/rohan_mukherji">linkedin.com/in/rohan_mukherji</a></dd>
+
+      <dt>Location</dt>
+      <dd>Kolkata, India — remote &amp; hybrid (IST)</dd>
+    </dl>
+  </section>
+
+  <!-- ───── Footer ───── -->
+  <footer>
+    <span>© 2026 Rohan Mukherji</span>
+    <span>Last updated · May 2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
